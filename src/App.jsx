@@ -7,6 +7,7 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
+import Conclusion from './components/Conclusion'
 import Footer from './components/Footer'
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <Skills />
         <Projects />
         <Achievements />
+        <Conclusion />
         <Contact />
       </main>
       <Footer />
