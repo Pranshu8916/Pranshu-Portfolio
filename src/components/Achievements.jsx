@@ -1,73 +1,85 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaTrophy, FaMedal, FaStar, FaCertificate } from 'react-icons/fa';
+import { FaTrophy, FaMedal, FaUsers, FaArrowRight } from 'react-icons/fa';
 
 const achievements = [
   {
-    icon: <FaTrophy className="text-yellow-400 text-3xl" />,
-    title: 'HACKOUT\'25',
-    description: 'Participated in the prestigious Hackathon organized by DA-IICT.',
-    link: '/hackout-certificate.jpg'
+    icon: <FaMedal className="text-[#3B78C8] text-2xl" />,
+    title: 'Global Standings',
+    description: 'Secured a Global Rank of 241 and Country Rank of 232 out of thousands of participants in competitive CodeChef DSA challenges.',
+    badge: 'Global Rank #241'
   },
   {
-    icon: <FaStar className="text-blue-400 text-3xl" />,
-    title: 'Codeforces Community',
-    description: 'Active Doubt Solver helping peers understand complex algorithmic problems.'
+    icon: <FaTrophy className="text-[#3B78C8] text-2xl" />,
+    title: 'Hackathons',
+    description: 'Participated in Smart India Hackathon (SIH) & HACKOUT’25 (DA-IICT), rapidly prototyping software solutions under strict 48-hour constraints.',
+    link: '/hackout-certificate.jpg',
+    badge: 'SIH & HACKOUT'
   },
   {
-    icon: <FaMedal className="text-purple-400 text-3xl" />,
-    title: 'Extracurriculars',
-    description: 'Civic Internship at Atmiya Trust, Gandhinagar. Regular Coding Contest Participant.',
-    link: '/atmiya-certificate.pdf'
-  },
-  {
-    icon: <FaCertificate className="text-green-400 text-3xl" />,
-    title: 'MATLAB Innovation Challenge',
-    description: 'Participated in "Code the Future" workshop organized by PDEU, sponsored by MathWorks & IEEE.',
-    link: '/matlab-certificate.pdf'
+    icon: <FaUsers className="text-[#3B78C8] text-2xl" />,
+    title: 'Community Doubt Solver',
+    description: 'Actively contributed as a Doubt Solver in Codeforces and local coding communities, mentoring peers in data structures and debugging logic.',
+    badge: 'Mentorship'
   }
 ];
 
 const Achievements = () => {
   return (
-    <section id="achievements" className="py-20 relative bg-[#0c1222] z-10">
+    <section id="achievements" className="py-20 bg-[#F8FBFF] relative">
       <div className="container mx-auto px-6 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">Achievements</span>
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B78C8] bg-[#D9ECFF] px-3.5 py-1.5 rounded-full border border-[#9BC8FF]">
+            Honors & Accomplishments
+          </span>
+          <h2 className="text-3xl md:text-5xl font-black text-[#1A2340] mt-3 mb-4">
+            Achievements
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
+          <div className="w-16 h-1 bg-[#3B78C8] mx-auto rounded-full"></div>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {achievements.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.2 }}
-              className="glass p-8 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300"
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="bg-white border border-[#9BC8FF]/60 p-6 sm:p-7 rounded-2xl shadow-md hover:shadow-xl hover:border-[#3B78C8] transition-all duration-300 flex flex-col justify-between group"
             >
-              <div className="w-16 h-16 rounded-full bg-gray-800 flex items-center justify-center mb-6 shadow-lg shadow-black/50">
-                {item.icon}
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#D9ECFF] border border-[#9BC8FF] flex items-center justify-center shadow-xs">
+                    {item.icon}
+                  </div>
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider bg-[#D9ECFF] text-[#3B78C8] px-2.5 py-1 rounded-full border border-[#9BC8FF]">
+                    {item.badge}
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold text-[#1A2340] mb-2 group-hover:text-[#3B78C8] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-[#1A2340]/80 text-sm leading-relaxed mb-4">
+                  {item.description}
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
-              <p className="text-gray-400 mb-4">{item.description}</p>
+
               {item.link && (
                 <a 
                   href={item.link} 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="mt-auto text-sm font-semibold text-blue-400 hover:text-blue-300 flex items-center transition-colors"
+                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#3B78C8] hover:text-[#1A2340] pt-3 border-t border-[#D9ECFF] transition-colors"
                 >
-                  View Certificate <span className="ml-1">&rarr;</span>
+                  View Certificate <FaArrowRight className="ml-1.5 text-[10px]" />
                 </a>
               )}
             </motion.div>

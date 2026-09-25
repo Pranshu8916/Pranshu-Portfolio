@@ -1,43 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0f1d;
-  --foreground: #ffffff;
+  --bg-primary: #F8FBFF;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #D9ECFF;
+  --text-main: #1A2340;
+  --text-muted: #3B78C8;
+  --accent: #3B78C8;
+  --border-subtle: #9BC8FF;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Custom Utilities for Glassmorphism */
 @layer utilities {
-  .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+  .kp-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D9ECFF;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px -2px rgba(26, 35, 64, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .animation-delay-2000 {
-    animation-delay: 2s;
+  .kp-card:hover {
+    box-shadow: 0 12px 28px -4px rgba(59, 120, 200, 0.15);
+    border-color: #9BC8FF;
+    transform: translateY(-3px);
   }
-  .animation-delay-4000 {
-    animation-delay: 4s;
+
+  .kp-badge {
+    background-color: #D9ECFF;
+    color: #1A2340;
+    border: 1px solid #9BC8FF;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
   }
-}
 
-@keyframes blob {
-  0% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0px, 0px) scale(1); }
-}
-
-.animate-blob {
-  animation: blob 7s infinite;
+  .kp-pill {
+    background-color: #F8FBFF;
+    color: #1A2340;
+    border: 1px solid #D9ECFF;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.875rem;
+  }
 }

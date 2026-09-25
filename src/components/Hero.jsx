@@ -1,105 +1,137 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Typewriter } from 'react-simple-typewriter';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaArrowRight } from 'react-icons/fa';
 import { SiLeetcode, SiCodeforces } from 'react-icons/si';
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Background glowing effects */}
-      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-      <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-      <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+    <section id="home" className="pt-32 pb-16 md:pt-40 md:pb-24 relative overflow-hidden bg-gradient-to-b from-[#F8FBFF] via-[#D9ECFF]/40 to-[#F8FBFF]">
+      {/* Subtle ice blue background accents */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#9BC8FF]/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-[#D9ECFF]/30 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div className="container mx-auto px-6 md:px-12 z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 text-center lg:text-left">
+      <div className="container mx-auto px-6 md:px-12 relative z-10">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
           
           {/* Text Content */}
           <motion.div
-            className="flex-1 order-2 lg:order-1"
-            initial={{ opacity: 0, y: 30 }}
+            className="flex-1 order-2 lg:order-1 text-center lg:text-left"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
           >
-            <h2 className="text-xl md:text-2xl text-blue-400 font-semibold mb-4 tracking-wider">HELLO, WORLD!</h2>
-            <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6">
-              I'm <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">Pranshu Bodara</span>
+            {/* Status Badge */}
+            <div className="inline-flex items-center space-x-2 bg-[#D9ECFF] border border-[#9BC8FF] px-3.5 py-1.5 rounded-full mb-6 text-xs font-bold text-[#1A2340] tracking-wide uppercase">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Available for Opportunities</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#1A2340] tracking-tight leading-[1.1] mb-6">
+              Hi, I'm <span className="text-[#3B78C8] underline decoration-[#9BC8FF] underline-offset-8">Pranshu Bodara</span>
             </h1>
             
-            <div className="text-xl md:text-3xl text-gray-300 font-medium mb-10 h-10">
+            {/* Typewriter - Only "Computer Engineering Student" */}
+            <div className="text-lg sm:text-xl md:text-2xl text-[#3B78C8] font-semibold mb-6 h-8 flex items-center justify-center lg:justify-start">
               <Typewriter
-                words={['Computer Engineering Student', 'DSA Enthusiast', 'Full Stack Developer']}
+                words={['Computer Engineering Student']}
                 loop={true}
                 cursor
-                cursorStyle='_'
+                cursorStyle='|'
                 typeSpeed={70}
                 deleteSpeed={50}
-                delaySpeed={1000}
+                delaySpeed={2000}
               />
             </div>
 
-            <motion.div 
-              className="flex justify-center lg:justify-start space-x-6 mb-12"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-            >
-              <a href="https://github.com/Pranshu8916" target="_blank" rel="noreferrer" className="text-gray-400 hover:text-white hover:scale-110 transition-all duration-300">
-                <FaGithub size={32} />
-              </a>
-              <a href="https://linkedin.com/in/pranshu-bodara" target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-500 hover:scale-110 transition-all duration-300">
-                <FaLinkedin size={32} />
-              </a>
-              <a href="https://leetcode.com/u/Pranshu_2007/" target="_blank" rel="noreferrer" className="text-gray-400 hover:text-yellow-500 hover:scale-110 transition-all duration-300">
-                <SiLeetcode size={32} />
-              </a>
-              <a href="https://codeforces.com/profile/_Pranshu5811" target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-500 hover:scale-110 transition-all duration-300">
-                <SiCodeforces size={32} />
-              </a>
-            </motion.div>
+            <p className="text-[#1A2340]/80 text-base md:text-lg leading-relaxed mb-10 max-w-2xl font-medium">
+              B.Tech in Computer Engineering student at Pandit Deendayal Energy University (PDEU) maintaining a <strong className="text-[#1A2340] font-bold">CPI of 9.25 / 10</strong>. 
+              Passionate about Data Structures & Algorithms, AI/ML, and building scalable full-stack applications.
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-              className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4"
-            >
-              <a href="#projects" className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-blue-500/30 transition-all hover:scale-105 inline-block w-full sm:w-auto">
-                View My Work
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+              <Link 
+                to="/projects" 
+                className="w-full sm:w-auto inline-flex items-center justify-center bg-[#1A2340] hover:bg-[#3B78C8] text-white font-bold px-7 py-3.5 rounded-xl shadow-md transition-all duration-200 text-sm tracking-wide"
+              >
+                View My Work <FaArrowRight className="ml-2 text-xs" />
+              </Link>
+              <Link 
+                to="/resume" 
+                className="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-[#D9ECFF]/50 text-[#1A2340] font-bold px-7 py-3.5 rounded-xl border border-[#9BC8FF] shadow-xs transition-all duration-200 text-sm tracking-wide"
+              >
+                View Resume
+              </Link>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center justify-center lg:justify-start space-x-5 text-[#3B78C8]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1A2340] mr-1">Profiles:</span>
+              <a 
+                href="https://github.com/Pranshu8916" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="p-2.5 bg-white border border-[#D9ECFF] rounded-xl text-[#1A2340] hover:text-[#3B78C8] hover:border-[#9BC8FF] shadow-xs transition-all"
+                title="GitHub"
+              >
+                <FaGithub size={18} />
               </a>
-              <a href="/resume.pdf" download="Pranshu_Bodara_CV.pdf" className="bg-transparent border-2 border-purple-500 hover:bg-purple-500/20 text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-purple-500/10 transition-all hover:scale-105 inline-block w-full sm:w-auto">
-                Download Resume
+              <a 
+                href="https://linkedin.com/in/pranshu-bodara" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="p-2.5 bg-white border border-[#D9ECFF] rounded-xl text-[#1A2340] hover:text-[#3B78C8] hover:border-[#9BC8FF] shadow-xs transition-all"
+                title="LinkedIn"
+              >
+                <FaLinkedin size={18} />
               </a>
-            </motion.div>
+              <a 
+                href="https://leetcode.com/u/Pranshu_2007/" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="p-2.5 bg-white border border-[#D9ECFF] rounded-xl text-[#1A2340] hover:text-[#3B78C8] hover:border-[#9BC8FF] shadow-xs transition-all"
+                title="LeetCode"
+              >
+                <SiLeetcode size={18} />
+              </a>
+              <a 
+                href="https://codeforces.com/profile/_Pranshu5811" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="p-2.5 bg-white border border-[#D9ECFF] rounded-xl text-[#1A2340] hover:text-[#3B78C8] hover:border-[#9BC8FF] shadow-xs transition-all"
+                title="Codeforces"
+              >
+                <SiCodeforces size={18} />
+              </a>
+            </div>
           </motion.div>
 
           {/* Profile Picture */}
           <motion.div
-            className="flex-1 order-1 lg:order-2 flex justify-center items-center"
-            initial={{ opacity: 0, scale: 0.8 }}
+            className="flex-1 order-1 lg:order-2 flex flex-col items-center"
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="relative w-64 h-64 md:w-80 md:h-80 group">
-              {/* Outer Glowing Rings */}
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full opacity-30 group-hover:opacity-50 transition duration-500"></div>
+            <div className="relative w-72 h-80 sm:w-80 sm:h-96">
+              {/* Outer decorative ice blue border shadow */}
+              <div className="absolute -inset-3 bg-gradient-to-tr from-[#9BC8FF]/40 via-[#D9ECFF]/50 to-[#3B78C8]/30 rounded-3xl blur-md"></div>
               
-              {/* Image Container */}
-              <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-slate-900 bg-slate-800">
+              {/* Rectangular Image Frame with Banded Rounded Corners */}
+              <div className="relative w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-white">
                 <img 
                   src="/profile.jpg" 
                   alt="Pranshu Bodara" 
-                  className="w-full h-full object-cover object-center scale-100 group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
                 />
               </div>
             </div>
 
-            {/* Name below photo */}
-            <div className="mt-6 text-center">
-              <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">Pranshu Bodara</h3>
-              <p className="text-gray-400 text-sm mt-1 tracking-widest uppercase">Computer Engineering Student</p>
+            <div className="mt-5 text-center">
+              <h2 className="text-xl font-bold text-[#1A2340]">Pranshu Bodara</h2>
+              <p className="text-xs font-bold text-[#3B78C8] uppercase tracking-widest mt-0.5">Computer Engineering Student</p>
             </div>
           </motion.div>
 
