@@ -1,13 +1,48 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaChevronDown, FaDownload, FaGraduationCap, FaBriefcase, FaTrophy, FaTools } from 'react-icons/fa';
+import { useState } from 'react';
+import Container from '../components/Container';
+import SectionHeading from '../components/SectionHeading';
+import FadeUp from '../components/FadeUp';
 import Skills from '../components/Skills';
 import Education from '../components/Education';
 import Experience from '../components/Experience';
 import Achievements from '../components/Achievements';
+import {
+  ChevronDownIcon,
+  DownloadIcon,
+  GraduationCapIcon,
+  WrenchIcon,
+  BriefcaseIcon,
+  TrophyIcon,
+} from '../components/Icons';
+
+const resumeSections = [
+  {
+    id: 'education',
+    title: 'Education',
+    Icon: GraduationCapIcon,
+    Component: Education,
+  },
+  {
+    id: 'skills',
+    title: 'Technical Skills',
+    Icon: WrenchIcon,
+    Component: Skills,
+  },
+  {
+    id: 'experience',
+    title: 'Work Experience',
+    Icon: BriefcaseIcon,
+    Component: Experience,
+  },
+  {
+    id: 'achievements',
+    title: 'Leadership & Extracurriculars',
+    Icon: TrophyIcon,
+    Component: Achievements,
+  },
+];
 
 const ResumePage = () => {
-  // All sections closed by default as requested
   const [openSections, setOpenSections] = useState({
     education: false,
     skills: false,
@@ -15,180 +50,87 @@ const ResumePage = () => {
     achievements: false,
   });
 
-  const toggleSection = (section) => {
+  const toggleSection = (sectionId) => {
     setOpenSections((prev) => ({
       ...prev,
-      [section]: !prev[section],
+      [sectionId]: !prev[sectionId],
     }));
   };
 
   return (
-    <div className="pt-28 pb-20 bg-[#F8FBFF] min-h-screen text-[#1A2340]">
-      <div className="container mx-auto px-6 md:px-12 max-w-4xl">
-        
-        {/* Header Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10 border-b border-[#9BC8FF]/40 pb-6"
-        >
-          <div>
-            <h1 className="text-3xl sm:text-5xl font-black text-[#1A2340] tracking-tight mb-1">
-              My Resume
-            </h1>
-            <p className="text-[#3B78C8] text-xs font-semibold uppercase tracking-wider">
-              PRANSHU BODARA — COMPUTER ENGINEERING STUDENT
-            </p>
+    <section className="py-16 bg-[var(--bg)]">
+      <Container>
+        <FadeUp>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+            <SectionHeading
+              as="h1"
+              eyebrow="Pranshu Bodara — Computer Engineering student"
+              title="My Resume"
+              className="mb-0"
+            />
+
+            <a
+              href="/resume.pdf"
+              download="Pranshu_Bodara_CV.pdf"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90 transition-all duration-200 shadow-sm self-start sm:self-auto shrink-0"
+            >
+              <DownloadIcon className="w-4 h-4 mr-2" />
+              Download PDF Resume
+            </a>
           </div>
+        </FadeUp>
 
-          <a
-            href="/resume.pdf"
-            download="Pranshu_Bodara_CV.pdf"
-            className="inline-flex items-center bg-[#1A2340] hover:bg-[#3B78C8] text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition-all text-xs tracking-wide"
-          >
-            <FaDownload className="mr-2 text-xs" /> Download PDF Resume
-          </a>
-        </motion.div>
-
-        {/* Sleek & Compact Accordion List in Order: Education -> Technical Skills -> Work Experience -> Leadership & Extracurriculars */}
         <div className="space-y-4">
-          
-          {/* 1. Education Accordion */}
-          <div className="bg-white border border-[#9BC8FF]/60 rounded-xl overflow-hidden shadow-md">
-            <button
-              onClick={() => toggleSection('education')}
-              className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-[#D9ECFF]/50 transition-colors"
-            >
-              <div className="flex items-center space-x-3.5">
-                <div className="p-2.5 bg-[#D9ECFF] rounded-lg text-[#3B78C8] border border-[#9BC8FF]">
-                  <FaGraduationCap size={18} />
-                </div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#1A2340] tracking-wide">Education</h2>
-              </div>
-              <FaChevronDown
-                className={`text-[#3B78C8] transition-transform duration-300 ${
-                  openSections.education ? 'transform rotate-180' : ''
-                }`}
-                size={16}
-              />
-            </button>
-            <AnimatePresence>
-              {openSections.education && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="border-t border-[#D9ECFF]"
-                >
-                  <Education />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          {resumeSections.map(({ id, title, Icon, Component }, idx) => {
+            const isOpen = openSections[id];
+            const panelId = `resume-panel-${id}`;
+            return (
+              <FadeUp key={id} delay={idx * 50}>
+                <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200">
+                  <button
+                    type="button"
+                    onClick={() => toggleSection(id)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 text-left min-h-[56px] hover:bg-[var(--surface-alt)]/60 transition-colors duration-200 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div className="p-2.5 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--accent)] shrink-0">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h2 className="font-display text-lg sm:text-xl font-semibold text-[var(--text)]">
+                        {title}
+                      </h2>
+                    </div>
 
-          {/* 2. Technical Skills Accordion */}
-          <div className="bg-white border border-[#9BC8FF]/60 rounded-xl overflow-hidden shadow-md">
-            <button
-              onClick={() => toggleSection('skills')}
-              className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-[#D9ECFF]/50 transition-colors"
-            >
-              <div className="flex items-center space-x-3.5">
-                <div className="p-2.5 bg-[#D9ECFF] rounded-lg text-[#3B78C8] border border-[#9BC8FF]">
-                  <FaTools size={18} />
-                </div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#1A2340] tracking-wide">Technical Skills</h2>
-              </div>
-              <FaChevronDown
-                className={`text-[#3B78C8] transition-transform duration-300 ${
-                  openSections.skills ? 'transform rotate-180' : ''
-                }`}
-                size={16}
-              />
-            </button>
-            <AnimatePresence>
-              {openSections.skills && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="border-t border-[#D9ECFF]"
-                >
-                  <Skills />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                    <ChevronDownIcon
+                      className={`w-5 h-5 text-[var(--accent)] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
 
-          {/* 3. Work Experience Accordion */}
-          <div className="bg-white border border-[#9BC8FF]/60 rounded-xl overflow-hidden shadow-md">
-            <button
-              onClick={() => toggleSection('experience')}
-              className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-[#D9ECFF]/50 transition-colors"
-            >
-              <div className="flex items-center space-x-3.5">
-                <div className="p-2.5 bg-[#D9ECFF] rounded-lg text-[#3B78C8] border border-[#9BC8FF]">
-                  <FaBriefcase size={18} />
+                  <div
+                    id={panelId}
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                      isOpen
+                        ? 'grid-rows-[1fr] opacity-100'
+                        : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="border-t border-[var(--border)] bg-[var(--bg)]/50">
+                        <Component />
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#1A2340] tracking-wide">Work Experience</h2>
-              </div>
-              <FaChevronDown
-                className={`text-[#3B78C8] transition-transform duration-300 ${
-                  openSections.experience ? 'transform rotate-180' : ''
-                }`}
-                size={16}
-              />
-            </button>
-            <AnimatePresence>
-              {openSections.experience && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="border-t border-[#D9ECFF]"
-                >
-                  <Experience />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* 4. Leadership & Extracurriculars (Achievements) Accordion */}
-          <div className="bg-white border border-[#9BC8FF]/60 rounded-xl overflow-hidden shadow-md">
-            <button
-              onClick={() => toggleSection('achievements')}
-              className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-[#D9ECFF]/50 transition-colors"
-            >
-              <div className="flex items-center space-x-3.5">
-                <div className="p-2.5 bg-[#D9ECFF] rounded-lg text-[#3B78C8] border border-[#9BC8FF]">
-                  <FaTrophy size={18} />
-                </div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#1A2340] tracking-wide">Leadership & Extracurriculars</h2>
-              </div>
-              <FaChevronDown
-                className={`text-[#3B78C8] transition-transform duration-300 ${
-                  openSections.achievements ? 'transform rotate-180' : ''
-                }`}
-                size={16}
-              />
-            </button>
-            <AnimatePresence>
-              {openSections.achievements && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="border-t border-[#D9ECFF]"
-                >
-                  <Achievements />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
+              </FadeUp>
+            );
+          })}
         </div>
-      </div>
-    </div>
+      </Container>
+    </section>
   );
 };
 

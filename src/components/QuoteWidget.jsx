@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FaQuoteLeft, FaCode, FaLightbulb } from 'react-icons/fa';
 

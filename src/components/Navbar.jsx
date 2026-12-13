@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
+import Container from './Container';
+import { SunIcon, MoonIcon, MenuIcon, CloseIcon, DownloadIcon } from './Icons';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -10,106 +10,130 @@ const navLinks = [
   { name: 'Contact', path: '/contact' },
 ];
 
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+const Navbar = ({ theme, onToggleTheme }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const isDark = theme === 'dark';
 
   return (
-    <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#F8FBFF]/95 backdrop-blur-md border-b border-[#D9ECFF] shadow-xs py-4'
-          : 'bg-[#F8FBFF]/90 backdrop-blur-sm py-5 border-b border-[#D9ECFF]/60'
-      }`}
-    >
-      <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-        <Link 
-          to="/" 
-          className="text-xl md:text-2xl font-black tracking-tight text-[#1A2340] hover:text-[#3B78C8] transition-colors uppercase"
+    <header className="sticky top-0 z-50 h-16 w-full bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)] transition-colors duration-200">
+      <Container className="h-full flex items-center justify-between gap-2 sm:gap-3">
+        <Link
+          to="/"
+          onClick={() => setMobileMenuOpen(false)}
+          className="inline-flex items-center min-h-[44px] whitespace-nowrap shrink-0 font-display text-lg lg:text-2xl font-semibold tracking-tight text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-200"
         >
-          PRANSHU BODARA<span className="text-[#3B78C8]">.</span>
+          <span>Pranshu Bodara<span className="text-[var(--accent)]">.</span></span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-8">
+        {/* Desktop & Tablet Navigation (>= 640px) */}
+        <nav className="hidden sm:flex items-center gap-1 lg:gap-4 shrink-0" aria-label="Main navigation">
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
               to={link.path}
               className={({ isActive }) =>
-                `text-sm font-semibold transition-colors duration-200 tracking-wide ${
+                `inline-flex items-center min-h-[44px] px-1.5 md:px-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 relative ${
                   isActive
-                    ? 'text-[#1A2340] border-b-2 border-[#3B78C8] pb-1'
-                    : 'text-[#3B78C8]/80 hover:text-[#1A2340]'
+                    ? 'text-[var(--accent)] font-semibold'
+                    : 'text-[var(--muted)] hover:text-[var(--text)]'
                 }`
               }
             >
-              {link.name}
+              {({ isActive }) => (
+                <>
+                  <span>{link.name}</span>
+                  {isActive && (
+                    <span
+                      className="absolute bottom-2 left-1.5 right-1.5 md:left-2.5 md:right-2.5 h-0.5 bg-[var(--accent)] rounded-full"
+                      aria-hidden="true"
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200 shadow-sm cursor-pointer"
+          >
+            {isDark ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
+          </button>
+
           <a
             href="/resume.pdf"
             download="Pranshu_Bodara_CV.pdf"
-            className="text-xs font-bold uppercase tracking-wider bg-[#1A2340] text-white hover:bg-[#3B78C8] border border-[#1A2340] px-4 py-2 rounded-xl transition-colors duration-200 shadow-xs"
+            className="inline-flex items-center justify-center min-h-[44px] px-3 lg:px-4 py-2 rounded-xl text-xs lg:text-sm font-medium bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90 transition-all duration-200 shadow-sm whitespace-nowrap"
           >
+            <DownloadIcon className="w-4 h-4 mr-1.5 shrink-0" />
             Resume PDF
           </a>
         </nav>
 
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-[#1A2340] p-2 rounded-lg hover:bg-[#D9ECFF] focus:outline-none"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle navigation menu"
-        >
-          {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#F8FBFF] border-b border-[#D9ECFF] px-6 py-6 shadow-xl"
+        {/* Mobile Controls (< 640px) */}
+        <div className="flex sm:hidden items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--accent)] transition-all duration-200 cursor-pointer"
           >
-            <div className="flex flex-col space-y-4">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.name}
-                  to={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `text-base font-semibold py-1 border-b border-[#D9ECFF] transition-colors ${
-                      isActive ? 'text-[#1A2340] font-bold' : 'text-[#3B78C8] hover:text-[#1A2340]'
-                    }`
-                  }
-                >
-                  {link.name}
-                </NavLink>
-              ))}
-              <a
-                href="/resume.pdf"
-                download="Pranshu_Bodara_CV.pdf"
+            {isDark ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle navigation menu"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--accent)] transition-all duration-200 cursor-pointer"
+          >
+            {mobileMenuOpen ? <CloseIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
+          </button>
+        </div>
+      </Container>
+
+      {/* Mobile Slide-Down Panel (< 640px) */}
+      <div
+        className={`sm:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out bg-[var(--bg)] border-b border-[var(--border)] shadow-lg ${
+          mobileMenuOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none border-b-0'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <Container className="py-4 flex flex-col gap-1.5">
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.name}
+                to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-center text-sm font-bold uppercase tracking-wider bg-[#1A2340] text-white py-3 rounded-xl shadow-xs mt-2"
+                className={({ isActive }) =>
+                  `flex items-center min-h-[44px] px-3 rounded-xl text-base font-medium transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-[var(--surface-alt)] text-[var(--accent)] font-semibold'
+                      : 'text-[var(--text)] hover:bg-[var(--surface-alt)]'
+                  }`
+                }
               >
-                Download Resume PDF
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {link.name}
+              </NavLink>
+            ))}
+
+            <a
+              href="/resume.pdf"
+              download="Pranshu_Bodara_CV.pdf"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90 transition-all duration-200 shadow-sm"
+            >
+              <DownloadIcon className="w-4 h-4 mr-2" />
+              Resume PDF
+            </a>
+          </Container>
+        </div>
+      </div>
     </header>
   );
 };

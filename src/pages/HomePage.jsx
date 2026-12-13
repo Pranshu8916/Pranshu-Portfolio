@@ -1,13 +1,12 @@
-import React from 'react';
 import Hero from '../components/Hero';
-import QuoteWidget from '../components/QuoteWidget';
+import FeaturedHighlights from '../components/FeaturedHighlights';
 import About from '../components/About';
 
 const HomePage = () => {
   return (
-    <div className="pt-8">
+    <div>
       <Hero />
-      <QuoteWidget />
+      <FeaturedHighlights />
       <About />
     </div>
   );

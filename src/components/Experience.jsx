@@ -1,6 +1,4 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaBriefcase, FaCheckCircle, FaMapMarkerAlt } from 'react-icons/fa';
+import { BriefcaseIcon, CheckCircleIcon, MapPinIcon } from './Icons';
 
 const experienceData = [
   {
@@ -11,61 +9,56 @@ const experienceData = [
     bullets: [
       'Orchestrated community outreach programs reaching 500+ local residents, collaborating with a team of 10+ volunteers to facilitate civic initiatives.',
       'Digitized and maintained records for 1000+ beneficiaries using centralized data entry workflows, reducing information retrieval time by 30%.',
-      'Assisted in the logistical planning and execution of 3 large-scale community events, ensuring smooth operations and high attendee satisfaction.'
-    ]
-  }
+      'Assisted in the logistical planning and execution of 3 large-scale community events, ensuring smooth operations and high attendee satisfaction.',
+    ],
+  },
 ];
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-12 bg-[#F8FBFF] relative">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="max-w-4xl mx-auto space-y-8">
-          {experienceData.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="bg-white border border-[#D9ECFF] p-8 rounded-2xl shadow-xs hover:border-[#9BC8FF] transition-all duration-300 relative overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#3B78C8] via-[#9BC8FF] to-[#1A2340]"></div>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                <div className="flex items-center space-x-3">
-                  <div className="p-3 bg-[#D9ECFF] text-[#1A2340] rounded-xl border border-[#9BC8FF]">
-                    <FaBriefcase size={20} />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-black text-[#1A2340]">{exp.role}</h3>
-                    <h4 className="text-sm font-bold text-[#3B78C8]">{exp.company}</h4>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-end">
-                  <span className="text-xs font-extrabold text-[#1A2340] bg-[#D9ECFF] px-3 py-1 rounded-full border border-[#9BC8FF] uppercase tracking-wider mb-1">
-                    {exp.duration}
-                  </span>
-                  <span className="inline-flex items-center text-xs font-bold text-[#3B78C8]">
-                    <FaMapMarkerAlt className="mr-1 text-[#3B78C8]" /> {exp.location}
-                  </span>
-                </div>
+    <div id="experience" className="p-5 sm:p-6 space-y-5">
+      {experienceData.map((exp) => (
+        <div
+          key={`${exp.company}-${exp.role}`}
+          className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-lg transition-all duration-200"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
+            <div className="flex items-start gap-3.5">
+              <div className="p-2.5 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--accent)] shrink-0">
+                <BriefcaseIcon className="w-5 h-5" />
               </div>
+              <div>
+                <h3 className="font-display text-xl sm:text-2xl font-semibold text-[var(--text)] leading-snug">
+                  {exp.role}
+                </h3>
+                <p className="text-sm font-semibold text-[var(--accent)] mt-0.5">
+                  {exp.company}
+                </p>
+              </div>
+            </div>
 
-              <ul className="space-y-3 pt-2">
-                {exp.bullets.map((bullet, idx) => (
-                  <li key={idx} className="flex items-start space-x-3 text-[#1A2340]/90 text-sm leading-relaxed font-medium">
-                    <FaCheckCircle className="text-[#3B78C8] mt-1 flex-shrink-0" size={14} />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+            <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[var(--surface-alt)] text-[var(--text)] border border-[var(--border)]">
+                {exp.duration}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)]">
+                <MapPinIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                {exp.location}
+              </span>
+            </div>
+          </div>
+
+          <ul className="space-y-3 text-base text-[var(--muted)]">
+            {exp.bullets.map((bullet, idx) => (
+              <li key={idx} className="flex items-start gap-3">
+                <CheckCircleIcon className="w-4 h-4 text-[var(--accent)] mt-1 shrink-0" />
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </section>
+      ))}
+    </div>
   );
 };
 

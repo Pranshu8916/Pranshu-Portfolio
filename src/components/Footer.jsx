@@ -1,59 +1,66 @@
-import React from 'react';
-import { FaGithub, FaLinkedin, FaHeart } from 'react-icons/fa';
-import { SiLeetcode, SiCodeforces } from 'react-icons/si';
+import Container from './Container';
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  LeetCodeIcon,
+  CodeforcesIcon,
+  HeartIcon,
+} from './Icons';
+
+const socialLinks = [
+  {
+    name: 'GitHub',
+    href: 'https://github.com/Pranshu8916',
+    Icon: GitHubIcon,
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://linkedin.com/in/pranshu-bodara',
+    Icon: LinkedInIcon,
+  },
+  {
+    name: 'LeetCode',
+    href: 'https://leetcode.com/u/Pranshu_2007/',
+    Icon: LeetCodeIcon,
+  },
+  {
+    name: 'Codeforces',
+    href: 'https://codeforces.com/profile/_Pranshu5811',
+    Icon: CodeforcesIcon,
+  },
+];
 
 const Footer = () => {
   return (
-    <footer className="bg-[#1A2340] border-t border-[#3B78C8]/30 py-6">
-      <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
-        
-        {/* Social Icons */}
-        <div className="flex items-center space-x-3.5 mb-3">
-          <a 
-            href="https://github.com/Pranshu8916" 
-            target="_blank" 
-            rel="noreferrer" 
-            className="p-2 bg-[#3B78C8]/20 border border-[#9BC8FF] rounded-xl text-white hover:bg-[#3B78C8] hover:border-white transition-all"
-            title="GitHub"
-          >
-            <FaGithub size={16} />
-          </a>
-          <a 
-            href="https://linkedin.com/in/pranshu-bodara" 
-            target="_blank" 
-            rel="noreferrer" 
-            className="p-2 bg-[#3B78C8]/20 border border-[#9BC8FF] rounded-xl text-white hover:bg-[#3B78C8] hover:border-white transition-all"
-            title="LinkedIn"
-          >
-            <FaLinkedin size={16} />
-          </a>
-          <a 
-            href="https://leetcode.com/u/Pranshu_2007/" 
-            target="_blank" 
-            rel="noreferrer" 
-            className="p-2 bg-[#3B78C8]/20 border border-[#9BC8FF] rounded-xl text-white hover:bg-[#3B78C8] hover:border-white transition-all"
-            title="LeetCode"
-          >
-            <SiLeetcode size={16} />
-          </a>
-          <a 
-            href="https://codeforces.com/profile/_Pranshu5811" 
-            target="_blank" 
-            rel="noreferrer" 
-            className="p-2 bg-[#3B78C8]/20 border border-[#9BC8FF] rounded-xl text-white hover:bg-[#3B78C8] hover:border-white transition-all"
-            title="Codeforces"
-          >
-            <SiCodeforces size={16} />
-          </a>
+    <footer className="bg-[var(--card)] border-t border-[var(--border)] py-8 transition-colors duration-200">
+      <Container className="flex flex-col items-center text-center gap-4">
+        <div className="flex items-center gap-3">
+          {socialLinks.map(({ name, href, Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={name}
+              title={name}
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200 shadow-sm"
+            >
+              <Icon className="w-4 h-4" />
+            </a>
+          ))}
         </div>
-        
-        <p className="text-[#D9ECFF] text-xs font-semibold flex items-center">
-          Designed & Built with <FaHeart className="text-rose-400 mx-1 text-[11px]" /> by Pranshu Bodara
-        </p>
-        <p className="text-[#9BC8FF] text-[11px] font-medium mt-0.5">
-          &copy; {new Date().getFullYear()} All Rights Reserved. Modern responsive portfolio.
-        </p>
-      </div>
+
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-[var(--text)] flex items-center justify-center gap-1.5">
+            <span>Designed &amp; Built with</span>
+            <HeartIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <span>by Pranshu Bodara</span>
+          </p>
+          <p className="text-xs text-[var(--muted)]">
+            &copy; {new Date().getFullYear()} All rights reserved.
+          </p>
+        </div>
+      </Container>
     </footer>
   );
 };
