@@ -7,6 +7,14 @@ import {
 
 const achievements = [
   {
+    Icon: TrophyIcon,
+    title: 'Flipkart GRiD 8.0',
+    description:
+      'Selected as a National Semi-Finalist in Flipkart GRiD 8.0 (Prompt the Future), advancing through national-level engineering rounds.',
+    link: '/flipkart-grid-certificate.pdf',
+    badge: 'National Semi-Finalist',
+  },
+  {
     Icon: MedalIcon,
     title: 'Global Standings',
     description:
@@ -33,7 +41,7 @@ const achievements = [
 const Achievements = () => {
   return (
     <div id="achievements" className="p-5 sm:p-6">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {achievements.map((item) => {
           const IconComponent = item.Icon;
           return (
