@@ -34,12 +34,17 @@ const About = () => {
               across major competitive platforms, achieving a LeetCode rating of{' '}
               <strong className="font-semibold text-[var(--accent)]">
                 1680
-              </strong>{' '}
-              and CodeChef 4-Star (
+              </strong>
+              , CodeChef 4-Star (
               <strong className="font-semibold text-[var(--accent)]">
                 1813
               </strong>
-              ).
+              ), and earning{' '}
+              <strong className="font-semibold text-[var(--accent)]">
+                National Semi-Finalist
+              </strong>{' '}
+              recognition in{' '}
+              <strong className="font-semibold">Flipkart GRiD 8.0</strong>.
             </p>
             <p className="text-base text-[var(--text)] leading-relaxed">
               Beyond competitive programming, I have hands-on experience
